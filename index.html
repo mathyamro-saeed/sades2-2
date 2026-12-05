@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>اختبار الرياضيات - الصف السادس</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: هادئ ومدرسي، واضح للطالب
+   IDEA: ورقة اختبار مطبوعة على ورق مسطّر، تصحَّح بالقلم الأحمر
+   PICTURE: الاختبار نفسه؛ بطاقة النتيجة تظهر كختم تصحيح
+   COLOUR and TYPE: أبيض ورقي، حبر نيلي عميق، أحمر قلم التصحيح؛ خط تجوال
+   LAYOUT: عمود واحد هادئ، رأس الورقة ثم الأسئلة مرقّمة ثم زر التسليم */
+:root{color-scheme:light dark;--bg:light-dark(#f4f5f8,#0f1320);--paper:light-dark(#ffffff,#161b2b);--ink:light-dark(#141a33,#e6e9f4);--mute:light-dark(#5b6280,#9aa1bd);--line:light-dark(#dfe3ee,#2a3150);--indigo:light-dark(#22307a,#8ea0ff);--soft:light-dark(#eef0fb,#1d2440);--red:light-dark(#c0262d,#ff7b7f);--ok:light-dark(#1d7a45,#5fd394);--okbg:light-dark(#e8f6ee,#13301f);--badbg:light-dark(#fdecec,#3a1719)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 "Noto Naskh Arabic","Segoe UI",Tahoma,sans-serif;overflow-x:clip}
+.wrap{max-width:820px;margin:0 auto;padding:0 max(4vw,14px) 60px}
+.bar{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--line)}
+.bar .in{max-width:820px;margin:0 auto;padding:10px max(4vw,14px);display:flex;align-items:center;gap:14px;font-size:15px;color:var(--mute)}
+.track{flex:1;height:8px;border-radius:99px;background:var(--soft);overflow:hidden}
+.track i{display:block;height:100%;width:0;background:var(--indigo);border-radius:99px;transition:width .3s}
+header.sheet{background:var(--paper);border:1px solid var(--line);border-radius:18px;margin-top:22px;padding:clamp(20px,4vw,36px);position:relative;overflow:hidden}
+header.sheet::before{content:"";position:absolute;inset:0 0 auto 0;height:8px;background:var(--indigo)}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.15;margin:6px 0 6px;font-weight:700;text-wrap:balance}
+.sub{color:var(--mute);margin:0 0 18px}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:18px}
+.meta div{background:var(--soft);border-radius:12px;padding:10px 14px;font-size:15px;color:var(--mute)}
+.meta b{display:block;color:var(--ink);font-size:20px}
+label.name{display:block;font-weight:700;margin-bottom:6px}
+input[type=text]{width:100%;font:inherit;font-size:17px;padding:10px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink);min-height:46px}
+input:focus,button:focus-visible,.opt:focus-within{outline:3px solid color-mix(in srgb,var(--indigo) 45%,transparent);outline-offset:2px}
+.tips{margin:14px 0 0;padding:0 18px 0 0;color:var(--mute);font-size:15px}
+h2{font-size:22px;margin:34px 0 12px;color:var(--indigo)}
+.q{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px clamp(16px,3vw,26px);margin-bottom:14px;position:relative;transition:border-color .2s}
+.q.ok{border-color:var(--ok);background:linear-gradient(var(--okbg),var(--paper) 70px)}
+.q.bad{border-color:var(--red);background:linear-gradient(var(--badbg),var(--paper) 70px)}
+.qh{display:flex;gap:12px;align-items:flex-start}
+.num{flex:none;width:36px;height:36px;border-radius:50%;background:var(--indigo);color:#fff;display:grid;place-items:center;font-weight:700;font-size:17px}
+.skill{font-size:13px;color:var(--mute);font-weight:500}
+.prompt{font-weight:700;font-size:18px;line-height:1.8}
+.m{direction:ltr;unicode-bidi:isolate;display:inline-block;font-weight:700;font-size:1.12em;letter-spacing:.3px;padding:0 4px;white-space:nowrap}
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.15;font-weight:700;margin:0 3px}
+.fr span:first-child{border-bottom:2px solid currentColor;padding:0 4px}
+.mx{display:inline-flex;align-items:center;gap:3px;direction:ltr;unicode-bidi:isolate;font-weight:700}
+.box{display:inline-block;width:1.3em;height:1.3em;border:2px solid currentColor;border-radius:4px;vertical-align:middle}
+.part{margin-top:12px;padding-inline-start:48px}
+.plabel{font-weight:700;margin-bottom:6px;font-size:16px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:8px}
+.opts.sym{grid-template-columns:repeat(3,minmax(0,90px))}
+.opt{display:flex;align-items:center;gap:10px;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer;min-height:48px;background:var(--paper);transition:border-color .15s,background .15s}
+.opt:hover{border-color:var(--indigo)}
+.opt input{width:20px;height:20px;accent-color:var(--indigo);flex:none;margin:0}
+.opt.sel{border-color:var(--indigo);background:var(--soft)}
+.opts.sym .opt{justify-content:center;font-size:24px;font-weight:700}
+.opt.right{border-color:var(--ok);background:var(--okbg)}
+.opt.wrong{border-color:var(--red);background:var(--badbg)}
+.fill{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.fill input{width:180px;font:inherit;font-size:20px;font-weight:700;text-align:center;padding:8px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink);min-height:48px;direction:ltr}
+.fb{margin-top:10px;font-size:15px;font-weight:700}
+.fb.ok{color:var(--ok)}.fb.bad{color:var(--red)}
+.stamp{position:absolute;top:14px;left:16px;font-weight:700;font-size:22px}
+.q.ok .stamp{color:var(--ok)}.q.bad .stamp{color:var(--red)}
+.actions{margin-top:26px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+button{font:inherit;font-weight:700;font-size:17px;border:0;border-radius:12px;padding:12px 26px;min-height:48px;cursor:pointer}
+.primary{background:var(--indigo);color:#fff}
+:root:not([data-theme=light]) .primary{color:light-dark(#fff,#0f1320)}
+.ghost{background:var(--soft);color:var(--ink)}
+.warn{background:var(--badbg);color:var(--red);border-radius:12px;padding:12px 16px;font-weight:700;display:none;width:100%}
+.warn.show{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.result{display:none;background:var(--paper);border:2px solid var(--red);border-radius:18px;padding:22px clamp(18px,4vw,32px);margin-top:22px;text-align:center}
+.result.show{display:block}
+.result .big{font-size:clamp(44px,9vw,64px);font-weight:700;color:var(--red);line-height:1.1}
+.result .who{color:var(--mute)}
+.rmeter{height:12px;background:var(--soft);border-radius:99px;overflow:hidden;margin:14px auto 6px;max-width:420px}
+.rmeter i{display:block;height:100%;background:var(--red);border-radius:99px;width:0;transition:width .8s}
+@media(max-width:600px){.part{padding-inline-start:0}.stamp{font-size:18px}.opts.sym{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.school{font-weight:700;color:var(--indigo);font-size:18px}
+.who{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:12px}
+select{width:100%;font:inherit;font-size:17px;padding:10px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink);min-height:46px}
+.err{border-color:var(--red)!important}
+.result{border-color:var(--ok)}.result .big{color:var(--ok);font-size:clamp(28px,6vw,40px)}
+.result.fail{border-color:var(--red)}.result.fail .big{color:var(--red)}
+.foot{text-align:center;color:var(--mute);font-size:14px;margin-top:30px}
+@media(max-width:600px){.who{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<div class="bar"><div class="in"><span id="prog">أُجيب عن ٠ من ٢١</span><div class="track"><i id="pbar"></i></div></div></div>
+<div class="wrap">
+<header class="sheet">
+<div class="school">ابتدائية تحفيظ الندوة</div>
+<h1>اختبار مادة الرياضيات للصف السادس</h1>
+<p class="sub">الفترة الثانية · الفصل الدراسي الأول ١٤٤٨هـ</p>
+<div class="meta"><div>عدد الأسئلة<b>٢١ سؤالًا</b></div><div>الدرجة الكلية<b>٢١ درجة</b></div><div>نوع الأسئلة<b>اختيار من متعدد</b></div></div>
+<div class="who">
+<div><label class="name" for="sname">اسم الطالب</label><input type="text" id="sname" placeholder="اكتب اسمك الثلاثي" autocomplete="name"></div>
+<div><label class="name" for="sclass">الصف</label><select id="sclass"><option value="">اختر صفك</option><option>الصف السادس أ</option><option>الصف السادس ب</option></select></div>
+</div>
+<ul class="tips"><li>اختر إجابة واحدة صحيحة لكل سؤال.</li><li>بعد التسليم تُرسل إجابتك إلى المعلم، ولا يمكن تعديلها.</li></ul>
+</header>
+<main id="quiz"></main>
+<div class="actions">
+<div class="warn" id="warn"><span id="warnTxt"></span><button class="primary" id="forceSubmit">تسليم على أي حال</button><button class="ghost" id="cancelSubmit">العودة للإجابة</button></div>
+<button class="primary" id="submit">تسليم الاختبار</button>
+</div>
+<section class="result" id="result" aria-live="polite"></section>
+<p class="foot">ابتدائية تحفيظ الندوة · الفصل الدراسي الأول ١٤٤٨هـ</p>
+</div>
+<script>
+/* ضع هنا رابط تطبيق الويب من Google Apps Script (ينتهي بـ /exec) */
+const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwtVKh1D7nUjcsJ_A6C9ampbbjulakopxXdrdYSmEbhxcXecpHbIdvs8nMZzUFJ6JHu/exec';
+{
+const AR='٠١٢٣٤٥٦٧٨٩';
+const ar=s=>String(s).replace(/\d/g,d=>AR[d]).replace(/\./g,',');
+const m=s=>`<span class="m">${s.replace(/[^٠-٩,]/g,c=>'\u200e'+c+'\u200e')}</span>`;
+const fr=(a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`;
+const mx=(w,a,b)=>`<span class="mx"><span>${w}</span>${fr(a,b)}</span>`;
+const BOX='<span class="box"></span>';
+
+const sections=[
+{title:'أولًا: الكسور العشرية',qs:[
+{skill:'الصيغة اللفظية للكسر العشري',p:`اختر الصيغة اللفظية للكسر العشري ${m('٤,٠٦٣')}`,parts:[{t:'mc',o:['أربعة وثلاثة وستون من مئة','أربعة وثلاثة وستون من ألف','أربعة وستمئة وثلاثون من ألف','ثلاثة وستون وأربعة من ألف']}]},
+{skill:'الصيغتان القياسية والتحليلية',p:'اختر الصيغتين القياسية والتحليلية للعدد «خمسة وأربعة وثلاثون من مئة»:',parts:[{t:'mc',o:[m('٥,٠٣٤')+' ؛ '+m('(٥ × ١) + (٣ × ٠,٠١) + (٤ × ٠,٠٠١)'),m('٥,٣٤')+' ؛ '+m('(٥ × ١) + (٣ × ٠,١) + (٤ × ٠,٠١)'),m('٥٣,٤')+' ؛ '+m('(٥ × ١٠) + (٣ × ١) + (٤ × ٠,١)'),m('٥,٣٤')+' ؛ '+m('(٥ × ١) + (٣٤ × ٠,١)')]}]},
+{skill:'مقارنة الكسور العشرية',p:`اختر الرمز المناسب لتصبح العبارة صحيحة: ${m('٦,٠٨ ○ ٦,٨')}`,parts:[{t:'mc',sym:1,o:['&lt;','&gt;','=']}]},
+{skill:'ترتيب الكسور العشرية',p:`سجّلت أربعة فرق في كرة السلة معدلات الفوز الآتية: ${m('٠,٤١٢')} ، ${m('٠,٤٢١')} ، ${m('٠,٤٠٨')} ، ${m('٠,٤١')}. أيٌّ مما يأتي يمثل ترتيبها تصاعديًّا؟`,parts:[{t:'mc',o:['٠,٤١ ، ٠,٤٠٨ ، ٠,٤١٢ ، ٠,٤٢١','٠,٤٠٨ ، ٠,٤١٢ ، ٠,٤١ ، ٠,٤٢١','٠,٤٠٨ ، ٠,٤١ ، ٠,٤١٢ ، ٠,٤٢١','٠,٤٢١ ، ٠,٤١٢ ، ٠,٤١ ، ٠,٤٠٨']}]},
+{skill:'تقريب الكسور العشرية',p:`قرّب ${m('٣٦,٧٤٨')} إلى أقرب جزء من مئة.`,parts:[{t:'mc',o:['٣٦,٧','٣٦,٧٤','٣٦,٧٥','٣٦,٨']}]},
+{skill:'تقدير ناتج الجمع بالتقريب',p:`قدّر ناتج الجمع مستعملًا التقريب إلى أقرب عدد كلي: ${m('٢٤,٦٨ + ١٣,٢٥')}`,parts:[{t:'mc',o:['٣٧','٣٨','٣٩','٤٠']}]},
+{skill:'تقدير ناتج الطرح بالتقريب',p:`قدّر ناتج الطرح مستعملًا التقريب إلى أقرب عدد كلي: ${m('٦٣,١٨ − ٢٨,٧٤')}`,parts:[{t:'mc',o:['٣٣','٣٥','٣٤','٣٢']}]},
+{skill:'التقدير بتجميع البيانات',p:`قدّر الناتج مستعملًا تجميع البيانات: ${m('٧,٢٣ + ٦,٨٤ + ٧,٤١')}`,parts:[{t:'mc',o:['١٨','٢٤','٢٨','٢١']}]},
+{skill:'التقدير للحد الأدنى',p:`قدّر الناتج مستعملًا التقدير للحد الأدنى: ${m('٢٣٦,٤ + ٤٥٢,٧')}`,parts:[{t:'mc',o:['٦٩٠','٦٨٠','٧٠٠','٦٠٠']}]},
+{skill:'جمع الكسور العشرية',p:`أوجد ناتج الجمع: ${m('٣٤,٥٨ + ٤٧,٧')}`,parts:[{t:'mc',o:['٣٩,٣٥','٨٢,٢٨','٨١,٢٨','٨٢,٢٥']}]},
+{skill:'طرح الكسور العشرية',p:`أوجد ناتج الطرح: ${m('١٢ − ٤,٣٧')}`,parts:[{t:'mc',o:['٨,٣٧','٨,٦٣','٧,٧٣','٧,٦٣']}]},
+{skill:'ضرب الكسور العشرية في أعداد كلية',p:`أوجد ناتج الضرب: ${m('١٦ × ٠,٠٤٥')}`,parts:[{t:'mc',o:['٠,٧٢','٧,٢','٠,٠٧٢','٠,٦٤']}]},
+{skill:'ضرب الكسور العشرية',p:`أوجد ناتج الضرب: ${m('١,٢ × ٣,٤٥')}`,parts:[{t:'mc',o:['٤١,٤','٣,٥٧','٤,١٤','٠,٤١٤']}]},
+{skill:'قسمة الكسور العشرية على أعداد كلية',p:`أوجد ناتج القسمة، ثم قرّبه إلى أقرب جزء من عشرة: ${m('٩,٤٧ ÷ ٤')}`,parts:[{t:'mc',o:['٢,٣','٢,٤','٢,٣٧','٢٣,٧']}]},
+{skill:'القسمة على كسر عشري',p:`أوجد ناتج القسمة: ${m('٠,٥٦٤ ÷ ٠,١٢')}`,parts:[{t:'mc',o:['٠,٤٧','٤٧','٤,٠٧','٤,٧']}]}
+]},
+{title:'ثانيًا: القواسم والكسور الاعتيادية',qs:[
+{skill:'القواسم المشتركة',p:`ما القواسم المشتركة للأعداد ${m('١٨')} ، ${m('٢٤')} ، ${m('٣٠')}؟`,parts:[{t:'mc',o:['١ ، ٢ ، ٣ ، ٤ ، ٦','١ ، ٢ ، ٣ ، ٦','٢ ، ٣ ، ٦','١ ، ٢ ، ٣ ، ٦ ، ١٢']}]},
+{skill:'القاسم المشترك الأكبر',p:`أوجد (ق. م. أ) للأعداد ${m('١٦')} ، ${m('٤٠')} ، ${m('٥٦')}`,parts:[{t:'mc',o:['٤','٨','٢','١٦']}]},
+{skill:'الكسور المتكافئة',p:`ما العدد المناسب في ${BOX} ليصبح الكسران متكافئين؟ <span class="m">${fr('٢٠','٣٢')} = ${fr('٥',BOX)}</span>`,parts:[{t:'mc',o:['١٢','٧','٨','١٠']}]},
+{skill:'تبسيط الكسور الاعتيادية',p:`ما أبسط صورة للكسر ${fr('١٢','٢٠')}؟ وإذا كان في أبسط صورة فاختر «في أبسط صورة».`,parts:[{t:'mc',o:[fr('٦','١٠'),fr('٤','٥'),'في أبسط صورة',fr('٣','٥')]}]},
+{skill:'تحويل العدد الكسري إلى كسر غير فعلي',p:`أيٌّ مما يأتي يمثل العدد الكسري ${mx('٧','٣','٤')} في صورة كسر غير فعلي؟`,parts:[{t:'mc',o:[fr('٢٥','٤'),fr('١٠','٤'),fr('٣١','٤'),fr('٢٨','٤')]}]},
+{skill:'تحويل الكسر غير الفعلي إلى عدد كسري',p:`أيٌّ مما يأتي يمثل الكسر غير الفعلي ${fr('٢٩','٨')} في صورة عدد كسري؟`,parts:[{t:'mc',o:[mx('٣','٥','٨'),mx('٢','٥','٨'),mx('٣','٨','٥'),mx('٥','٣','٨')]}]}
+]}];
+
+const all=[];let n=0,html='';
+sections.forEach(s=>{
+ html+=`<h2>${s.title}</h2>`;
+ s.qs.forEach(q=>{
+  n++;q.n=n;all.push(q);
+  html+=`<article class="q" id="q${n}"><span class="stamp"></span><div class="qh"><div class="num">${ar(n)}</div><div><div class="skill">${q.skill}</div><div class="prompt">${q.p}</div></div></div>`;
+  q.parts.forEach((p,j)=>{
+   const id=`q${n}p${j}`;
+   html+=`<div class="part">${p.l?`<div class="plabel">${p.l}</div>`:''}`;
+   if(p.t==='mc'){
+    html+=`<div class="opts${p.sym?' sym':''}" role="radiogroup">`+p.o.map((o,k)=>`<label class="opt"><input type="radio" name="${id}" value="${k}"><span>${p.sym?`<span class="m">${o}</span>`:o}</span></label>`).join('')+'</div>';
+   }else{
+    html+=`<div class="fill"><input id="${id}" inputmode="decimal" autocomplete="off" aria-label="الإجابة" placeholder="الإجابة"></div>`;
+   }
+   html+=`<div class="fb" id="${id}fb"></div></div>`;
+  });
+  html+='</article>';
+ });
+});
+const quiz=document.getElementById('quiz');
+quiz.innerHTML=html;
+
+const answered=q=>q.parts.every((p,j)=>{const id=`q${q.n}p${j}`;return p.t==='mc'?!!document.querySelector(`input[name="${id}"]:checked`):document.getElementById(id).value.trim()!==''});
+const progress=()=>{const c=all.filter(answered).length;document.getElementById('prog').textContent=`أُجيب عن ${ar(c)} من ${ar(all.length)}`;document.getElementById('pbar').style.width=(c/all.length*100)+'%';return c};
+
+quiz.addEventListener('input',e=>{
+ const t=e.target;
+ if(t.matches('.fill input')){const pos=t.selectionStart;t.value=t.value.replace(/\d/g,d=>AR[d]).replace(/[.٫،]/g,',');try{t.setSelectionRange(pos,pos)}catch(_){}}
+ if(t.type==='radio'){t.closest('.opts').querySelectorAll('.opt').forEach(o=>o.classList.toggle('sel',o.contains(t)&&t.checked))}
+ progress();
+});
+
+const warn=document.getElementById('warn'),res=document.getElementById('result');
+const sname=document.getElementById('sname'),sclass=document.getElementById('sclass'),btn=document.getElementById('submit');
+const collect=()=>all.map(q=>q.parts.map((p,j)=>{const id=`q${q.n}p${j}`;if(p.t==='mc'){const r=document.querySelector(`input[name="${id}"]:checked`);return r?+r.value:null}return document.getElementById(id).value.trim()}));
+const lock=on=>{quiz.querySelectorAll('input').forEach(i=>i.disabled=on);sname.disabled=on;sclass.disabled=on};
+const send=async()=>{
+ warn.classList.remove('show');
+ if(!/^https:\/\/script\.google\.com\//.test(SCRIPT_URL)){res.className='result show fail';res.innerHTML='<div class="big">لم يُضبط رابط الإرسال</div><p>على المعلم لصق رابط تطبيق Google Apps Script في أعلى الكود (SCRIPT_URL).</p>';return}
+ btn.disabled=true;btn.textContent='جارٍ الإرسال…';lock(true);
+ const data={name:sname.value.trim(),cls:sclass.value,answers:collect(),sent:new Date().toString()};
+ try{
+  await fetch(SCRIPT_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data)});
+  btn.hidden=true;res.className='result show';
+  res.innerHTML=`<div class="big">تم تسليم الاختبار بنجاح</div><p>شكرًا لك يا ${data.name.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';')}، وصلت إجاباتك إلى المعلم.</p>`;
+  res.scrollIntoView({behavior:'smooth',block:'center'});
+ }catch(e){
+  lock(false);btn.disabled=false;btn.textContent='إعادة محاولة التسليم';res.className='result show fail';
+  res.innerHTML='<div class="big">تعذّر الإرسال</div><p>تأكد من اتصالك بالإنترنت ثم اضغط «إعادة محاولة التسليم». إجاباتك ما زالت محفوظة في الصفحة.</p>';
+ }
+};
+btn.addEventListener('click',()=>{
+ res.className='result';
+ sname.classList.toggle('err',!sname.value.trim());sclass.classList.toggle('err',!sclass.value);
+ if(!sname.value.trim()||!sclass.value){document.getElementById('warnTxt').textContent='اكتب اسمك واختر صفك في أعلى الصفحة قبل التسليم.';warn.classList.add('show');document.getElementById('forceSubmit').hidden=true;(sname.value.trim()?sclass:sname).focus();window.scrollTo({top:0,behavior:'smooth'});return}
+ document.getElementById('forceSubmit').hidden=false;
+ const left=all.length-progress();
+ if(left>0){document.getElementById('warnTxt').textContent=`لم تُجب عن ${ar(left)} ${left===1?'سؤال':left===2?'سؤالين':left<=10?'أسئلة':'سؤالًا'} بعد.`;warn.classList.add('show');return}
+ send();
+});
+[sname,sclass].forEach(el=>el.addEventListener('input',()=>el.classList.remove('err')));
+document.getElementById('forceSubmit').addEventListener('click',send);
+document.getElementById('cancelSubmit').addEventListener('click',()=>{warn.classList.remove('show');const f=all.find(q=>!answered(q));if(f)document.getElementById('q'+f.n).scrollIntoView({behavior:'smooth',block:'center'})});
+}
+</script>
+</body>
+</html>
